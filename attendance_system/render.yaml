@@ -3,6 +3,7 @@ services:
     name: student-attendance-system
     runtime: python
     plan: free
+    rootDir: attendance_system
     buildCommand: "bash build.sh"
     startCommand: "gunicorn attendance_project.wsgi:application"
     envVars:
@@ -14,8 +15,6 @@ services:
         value: "False"
       - key: ALLOWED_HOSTS
         value: ".onrender.com"
-      - key: DATABASE_URL
-        sync: false
       - key: CSRF_TRUSTED_ORIGINS
         value: "https://*.onrender.com"
       - key: ADMIN_USERNAME
