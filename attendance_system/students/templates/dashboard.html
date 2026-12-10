@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<form class="d-flex gap-2 mb-4">
+  <input type="date" name="date" value="{{ date|date:'Y-m-d' }}" class="form-control w-auto">
+  <button class="btn btn-primary">Show date</button>
+</form>
+<div class="row g-3">
+  <div class="col-sm-4"><div class="card stat p-3">Total students<strong>{{ total }}</strong></div></div>
+  <div class="col-sm-4"><div class="card stat p-3">Present<strong class="text-success">{{ present }}</strong></div></div>
+  <div class="col-sm-4"><div class="card stat p-3">Absent<strong class="text-danger">{{ absent }}</strong></div></div>
+</div>
+{% endblock %}

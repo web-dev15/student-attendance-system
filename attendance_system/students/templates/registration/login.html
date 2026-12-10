@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card login mx-auto mt-5 p-4">
+  <h3 class="mb-3 text-primary">Admin login</h3>
+  {% if form.errors %}<div class="alert alert-danger">Wrong username or password, or not an admin account.</div>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <label class="form-label" for="id_username">Username</label>
+    <input class="form-control mb-3" id="id_username" name="username" required autofocus>
+    <label class="form-label" for="id_password">Password</label>
+    <input class="form-control mb-3" id="id_password" type="password" name="password" required>
+    <button class="btn btn-primary w-100">Log in</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ student.name }} ({{ student.roll_number }})</h2>
+{% include "filter.html" %}
+<p>Working days: <b>{{ total }}</b>, Present: <b>{{ present }}</b>, Absent: <b>{{ absent }}</b>, Attendance: <b>{{ percent }}%</b></p>
+<table class="table bg-white">
+  <tr class="table-primary"><th>Date</th><th>Status</th><th>Correct</th></tr>
+  {% for r in records %}
+  <tr><td>{{ r.date|date:'d M Y' }}</td><td>{{ r.get_status_display }}</td>
+      <td><a href="{% url 'attendance' %}?date={{ r.date|date:'Y-m-d' }}">Edit</a></td></tr>
+  {% empty %}<tr><td colspan="3">No attendance recorded for these dates.</td></tr>{% endfor %}
+</table>
+{% endblock %}

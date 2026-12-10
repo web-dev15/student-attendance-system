@@ -1,0 +1,6 @@
+<form class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+  From <input type="date" name="start" value="{{ start|date:'Y-m-d' }}" class="form-control w-auto">
+  To <input type="date" name="end" value="{{ end|date:'Y-m-d' }}" class="form-control w-auto">
+  <button class="btn btn-primary">Filter</button>
+  <a class="btn btn-link" href="{{ request.path }}">Clear</a>
+</form>
